@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="CodeOrigin.Ai — an enterprise technology company building intelligent software for the future. Web, Mobile, Cloud, AI, Enterprise Software and DevOps." />
+  <meta name="theme-color" content="#08060e" />
+  <title>CodeOrigin.Ai — Building Intelligent Software For The Future</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%E2%9A%A1</text></svg>" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+
+  <!-- scroll progress -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ============ LOADER ============ -->
+  <div class="loader" id="loader">
+    <div class="loader-logo">
+      <span class="loader-mark">
+        <svg viewBox="0 0 140 80" width="58" height="33" role="img" aria-label="CodeOrigin.ai logo">
+          <defs>
+            <linearGradient id="coGoldLoad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f7e3a1" />
+              <stop offset="45%" stop-color="#e6c25a" />
+              <stop offset="100%" stop-color="#b8860b" />
+            </linearGradient>
+          </defs>
+          <path d="M54 9 L26 9 L4 40 L26 71 L54 71 L32 40 Z" fill="url(#coGoldLoad)" />
+          <path d="M118 23 A21 21 0 1 0 118 57" fill="none" stroke="url(#coGoldLoad)" stroke-width="9"
+            stroke-linecap="round" />
+          <g fill="url(#coGoldLoad)" stroke="url(#coGoldLoad)" stroke-width="3.5" stroke-linecap="round">
+            <line x1="104" y1="40" x2="124" y2="40" />
+            <circle cx="130" cy="40" r="4.5" stroke="none" />
+            <line x1="108" y1="30" x2="120" y2="24" />
+            <circle cx="125" cy="21" r="4.5" stroke="none" />
+            <line x1="108" y1="50" x2="120" y2="56" />
+            <circle cx="125" cy="59" r="4.5" stroke="none" />
+          </g>
+        </svg>
+      </span>
+      <span class="loader-name"><span class="brand-gold">Code</span>Origin<span class="brand-dot">.ai</span></span>
+    </div>
+    <div class="loader-bar"><span></span></div>
+  </div>
+
+  <!-- ============ GLOBAL BACKGROUND ============ -->
+  <div class="bg-fx" aria-hidden="true">
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+    <div class="aurora aurora-3"></div>
+    <div class="bg-grid"></div>
+    <canvas id="particles"></canvas>
+  </div>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <span class="brand-mark">
+          <svg class="logo-mark" viewBox="0 0 140 80" width="46" height="26" role="img" aria-label="CodeOrigin.ai logo">
+            <defs>
+              <linearGradient id="coGoldNav" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f7e3a1" />
+                <stop offset="45%" stop-color="#e6c25a" />
+                <stop offset="100%" stop-color="#b8860b" />
+              </linearGradient>
+            </defs>
+            <path d="M54 9 L26 9 L4 40 L26 71 L54 71 L32 40 Z" fill="url(#coGoldNav)" />
+            <path d="M118 23 A21 21 0 1 0 118 57" fill="none" stroke="url(#coGoldNav)" stroke-width="9"
+              stroke-linecap="round" />
+            <g fill="url(#coGoldNav)" stroke="url(#coGoldNav)" stroke-width="3.5" stroke-linecap="round">
+              <line x1="104" y1="40" x2="124" y2="40" />
+              <circle cx="130" cy="40" r="4.5" stroke="none" />
+              <line x1="108" y1="30" x2="120" y2="24" />
+              <circle cx="125" cy="21" r="4.5" stroke="none" />
+              <line x1="108" y1="50" x2="120" y2="56" />
+              <circle cx="125" cy="59" r="4.5" stroke="none" />
+            </g>
+          </svg>
+        </span>
+        <span class="brand-text"><span class="brand-gold">Code</span>Origin<span class="brand-dot">.ai</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#about" class="nav-link">Company</a>
+        <a href="#team" class="nav-link">Team</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#stack" class="nav-link">Tech</a>
+        <a href="#process" class="nav-link">Process</a>
+        <a href="#testimonials" class="nav-link">Reviews</a>
+        <a href="#contact" class="nav-link nav-cta">Contact</a>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="home">
+    <div class="container hero-inner">
+      <div class="hero-content reveal">
+        <span class="pill"><span class="pulse-dot"></span> Enterprise AI &amp; Software Company</span>
+        <h1 class="hero-title">
+          Building <span class="gradient-text">Intelligent Software</span><br />
+          For The Future
+        </h1>
+        <p class="hero-sub">
+          <strong>CodeOrigin.Ai</strong> is a technology company specializing in
+          <strong>Web Applications</strong>, <strong>Mobile Applications</strong>,
+          <strong>Cloud Infrastructure</strong>, <strong>Artificial Intelligence</strong>,
+          <strong>Enterprise Software Solutions</strong>, and <strong>Modern DevOps Practices</strong>.
+        </p>
+        <div class="hero-typed">We engineer <span class="typed gradient-text" id="typed"></span><span
+            class="caret">|</span></div>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">Explore Our Work</a>
+          <a href="#contact" class="btn btn-ghost">Get in Touch →</a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric glass">
+            <div class="metric-num" data-count="20" data-suffix="+">0</div>
+            <div class="metric-label">Team Strength</div>
+          </div>
+          <div class="metric glass">
+            <div class="metric-num" data-count="5" data-suffix="+">0</div>
+            <div class="metric-label">Projects Delivered</div>
+          </div>
+          <div class="metric glass">
+            <div class="metric-num" data-count="35" data-suffix="+">0</div>
+            <div class="metric-label">Technologies Used</div>
+          </div>
+          <div class="metric glass">
+            <div class="metric-num" data-count="100" data-suffix="%">0</div>
+            <div class="metric-label">Cloud Infrastructure</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="logo-stage">
+          <div class="logo-core tilt">
+            <svg class="logo-glyph-svg" viewBox="0 0 140 80" width="130" height="74" role="img"
+              aria-label="CodeOrigin.ai logo">
+              <defs>
+                <linearGradient id="coGoldHero" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f7e3a1" />
+                  <stop offset="45%" stop-color="#e6c25a" />
+                  <stop offset="100%" stop-color="#b8860b" />
+                </linearGradient>
+              </defs>
+              <path d="M54 9 L26 9 L4 40 L26 71 L54 71 L32 40 Z" fill="url(#coGoldHero)" />
+              <path d="M118 23 A21 21 0 1 0 118 57" fill="none" stroke="url(#coGoldHero)" stroke-width="9"
+                stroke-linecap="round" />
+              <g fill="url(#coGoldHero)" stroke="url(#coGoldHero)" stroke-width="3.5" stroke-linecap="round">
+                <line x1="104" y1="40" x2="124" y2="40" />
+                <circle cx="130" cy="40" r="4.5" stroke="none" />
+                <line x1="108" y1="30" x2="120" y2="24" />
+                <circle cx="125" cy="21" r="4.5" stroke="none" />
+                <line x1="108" y1="50" x2="120" y2="56" />
+                <circle cx="125" cy="59" r="4.5" stroke="none" />
+              </g>
+            </svg>
+            <span class="logo-label"><span class="brand-gold">Code</span>Origin<span class="brand-dot">.ai</span></span>
+          </div>
+          <div class="orbit orbit-1"><span class="orbit-chip">AI</span></div>
+          <div class="orbit orbit-2"><span class="orbit-chip">Cloud</span></div>
+          <div class="orbit orbit-3"><span class="orbit-chip">DevOps</span></div>
+          <span class="float-icon fi-1">⚛️</span>
+          <span class="float-icon fi-2">☁️</span>
+          <span class="float-icon fi-3">🤖</span>
+          <span class="float-icon fi-4">🐳</span>
+          <span class="float-icon fi-5">🗄️</span>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true"><span></span></div>
+  </section>
+
+  <!-- ============ TECH MARQUEE ============ -->
+  <section class="marquee-band" aria-label="Technologies we use">
+    <div class="marquee">
+      <div class="marquee-track" id="marqueeTrack"></div>
+    </div>
+  </section>
+
+  <!-- ============ COMPANY OVERVIEW ============ -->
+  <section class="section about" id="about">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Company Overview</span>
+        <h2 class="section-title">Who is <span class="gradient-text">CodeOrigin.Ai</span></h2>
+        <p class="section-lead">Founded in 2024, CodeOrigin.Ai engineers reliable, intelligent and scalable software for
+          businesses worldwide.</p>
+      </div>
+
+      <div class="overview-grid">
+        <div class="ov-card glass tilt reveal">
+          <div class="ov-icon">🚀</div>
+          <h3>Our Vision</h3>
+          <p>To become a trusted origin point for innovation in AI-driven, enterprise-grade software engineering.</p>
+        </div>
+        <div class="ov-card glass tilt reveal">
+          <div class="ov-icon">🎯</div>
+          <h3>Our Mission</h3>
+          <p>Empower organizations with intelligent, secure and scalable technology that delivers measurable impact.</p>
+        </div>
+        <div class="ov-card glass tilt reveal">
+          <div class="ov-icon">🏛️</div>
+          <h3>Founded</h3>
+          <p>Established in 2024 and headquartered in Chitradurga, Karnataka — engineering software for a global market.
+          </p>
+        </div>
+      </div>
+
+      <div class="values-head reveal">
+        <h3 class="values-title">Our Core <span class="gradient-text">Values</span></h3>
+      </div>
+      <div class="values-grid">
+        <div class="value-chip glass reveal"><span>💡</span> Innovation</div>
+        <div class="value-chip glass reveal"><span>📈</span> Scalability</div>
+        <div class="value-chip glass reveal"><span>🔒</span> Security</div>
+        <div class="value-chip glass reveal"><span>⚡</span> Performance</div>
+        <div class="value-chip glass reveal"><span>🤝</span> Customer Success</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TEAM STRENGTH ============ -->
+  <section class="section team" id="team">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Team Strength</span>
+        <h2 class="section-title">Total Team Strength: <span class="gradient-text" id="teamCount">20</span> Members</h2>
+        <p class="section-lead">A multidisciplinary team of engineers, designers and strategists powering CodeOrigin.Ai.
+        </p>
+      </div>
+
+      <div class="table-wrap glass reveal">
+        <table class="team-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Employee Name</th>
+              <th>Designation</th>
+              <th>Email Address</th>
+            </tr>
+          </thead>
+          <tbody id="teamTableBody">
+            <!-- rows injected by JS (dynamic, easy to update) -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Team photo gallery -->
+      <div class="gallery-head reveal">
+        <h3 class="values-title">Life at <span class="gradient-text">CodeOrigin.Ai</span></h3>
+        <p class="section-lead">One team, one origin — building intelligent software together.</p>
+      </div>
+      <div class="team-gallery">
+        <figure class="gallery-card glass tilt reveal" data-fallback="Our engineering team at CodeOrigin.Ai HQ">
+          <img src="images/Team-Photo1.jpeg"
+            alt="CodeOrigin.Ai engineering team at the office, standing in front of the company logo wall"
+            loading="lazy" />
+          <figcaption><span>👥</span> Our Engineering Team at CodeOrigin.Ai HQ</figcaption>
+        </figure>
+        <figure class="gallery-card glass tilt reveal" data-fallback="The full CodeOrigin.Ai family">
+          <img src="images/Team-Photo2.jpeg"
+            alt="The full CodeOrigin.Ai team in front of the illuminated CodeOrigin.Ai signage" loading="lazy" />
+          <figcaption><span>🚀</span> The Complete CodeOrigin.Ai Family</figcaption>
+        </figure>
+        <figure class="gallery-card glass tilt reveal" data-fallback="The full CodeOrigin.Ai family">
+          <img src="images/Team-Photo5.webp"
+            alt="The full CodeOrigin.Ai team in front of the illuminated CodeOrigin.Ai signage" loading="lazy" />
+          <figcaption><span>🚀</span> The Complete CodeOrigin.Ai Family</figcaption>
+        </figure>
+        <figure class="gallery-card glass tilt reveal" data-fallback="The full CodeOrigin.Ai family">
+          <img src="images/Team-Photo6.webp"
+            alt="The full CodeOrigin.Ai team in front of the illuminated CodeOrigin.Ai signage" loading="lazy" />
+          <figcaption><span>🚀</span> The Complete CodeOrigin.Ai Family</figcaption>
+        </figure>
+        <figure class="gallery-card glass tilt reveal" data-fallback="The full CodeOrigin.Ai family">
+          <img src="images/Team-Photo3.jpeg"
+            alt="The full CodeOrigin.Ai team in front of the illuminated CodeOrigin.Ai signage" loading="lazy" />
+          <figcaption><span>🚀</span> The Complete CodeOrigin.Ai Family</figcaption>
+        </figure>
+        <figure class="gallery-card glass tilt reveal" data-fallback="The full CodeOrigin.Ai family">
+          <img src="images/Team-Photo4.jpeg"
+            alt="The full CodeOrigin.Ai team in front of the illuminated CodeOrigin.Ai signage" loading="lazy" />
+          <figcaption><span>🚀</span> The Complete CodeOrigin.Ai Family</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section class="section projects" id="projects">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Our Portfolio</span>
+        <h2 class="section-title">Enterprise <span class="gradient-text">Projects</span></h2>
+        <p class="section-lead">Production-grade platforms engineered, scaled and deployed by our team.</p>
+      </div>
+      <div class="project-grid" id="projectGrid">
+        <!-- cards injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TECH STACK ============ -->
+  <section class="section stack" id="stack">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Technology Stack</span>
+        <h2 class="section-title">Built With a <span class="gradient-text">Modern Stack</span></h2>
+        <p class="section-lead">Categorized expertise across the full engineering spectrum.</p>
+      </div>
+      <div class="stack-grid" id="stackGrid">
+        <!-- categories injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INFRASTRUCTURE ============ -->
+  <section class="section infra" id="infra">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Infrastructure</span>
+        <h2 class="section-title">Our Deployment <span class="gradient-text">Pipeline</span></h2>
+        <p class="section-lead">From code to production — a fully automated, cloud-native delivery flow.</p>
+      </div>
+      <div class="pipeline" id="pipeline">
+        <!-- steps injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section class="section services" id="services">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">What We Do</span>
+        <h2 class="section-title">Our <span class="gradient-text">Services</span></h2>
+        <p class="section-lead">End-to-end engineering capabilities for ambitious products.</p>
+      </div>
+      <div class="service-grid" id="serviceGrid">
+        <!-- cards injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROCESS ============ -->
+  <section class="section process" id="process">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">How We Work</span>
+        <h2 class="section-title">Our Development <span class="gradient-text">Process</span></h2>
+        <p class="section-lead">A proven, transparent workflow from idea to launch and beyond.</p>
+      </div>
+      <div class="process-grid" id="processGrid">
+        <!-- steps injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ACHIEVEMENTS ============ -->
+  <section class="section achievements" id="achievements">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Milestones</span>
+        <h2 class="section-title">Our <span class="gradient-text">Achievements</span></h2>
+      </div>
+      <div class="achieve-grid">
+        <div class="achieve-card glass tilt reveal">
+          <div class="achieve-num" data-count="20" data-suffix="+">0</div>
+          <p>Team Members</p>
+        </div>
+        <div class="achieve-card glass tilt reveal">
+          <div class="achieve-num" data-count="5" data-suffix="+">0</div>
+          <p>Production Projects</p>
+        </div>
+        <div class="achieve-card glass tilt reveal">
+          <div class="achieve-num" data-count="10" data-suffix="+">0</div>
+          <p>AI Integrations</p>
+        </div>
+        <div class="achieve-card glass tilt reveal">
+          <div class="achieve-num" data-count="15" data-suffix="+">0</div>
+          <p>Cloud Deployments</p>
+        </div>
+        <div class="achieve-card glass tilt reveal">
+          <div class="achieve-num" data-count="8" data-suffix="+">0</div>
+          <p>Enterprise Solutions</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ JOURNEY / TIMELINE ============ -->
+  <section class="section journey" id="journey">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Our Story</span>
+        <h2 class="section-title">The CodeOrigin.Ai <span class="gradient-text">Journey</span></h2>
+        <p class="section-lead">From a bold idea to a thriving 23-member engineering company.</p>
+      </div>
+      <div class="timeline" id="timeline">
+        <!-- items injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHY CHOOSE US ============ -->
+  <section class="section why" id="why">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Why CodeOrigin.Ai</span>
+        <h2 class="section-title">Why <span class="gradient-text">Choose Us</span></h2>
+      </div>
+      <div class="why-grid" id="whyGrid">
+        <!-- cards injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="section testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Client Voices</span>
+        <h2 class="section-title">What Our <span class="gradient-text">Clients Say</span></h2>
+        <p class="section-lead">Trusted by businesses to deliver software that performs.</p>
+      </div>
+      <div class="testimonial-grid" id="testimonialGrid">
+        <!-- cards injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section faq" id="faq">
+    <div class="container faq-container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Questions</span>
+        <h2 class="section-title">Frequently Asked <span class="gradient-text">Questions</span></h2>
+      </div>
+      <div class="faq-list" id="faqList">
+        <!-- items injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section contact" id="contact">
+    <div class="container contact-grid">
+      <div class="contact-info reveal">
+        <span class="eyebrow">Let's Build Together</span>
+        <h2 class="section-title">Have a project in <span class="gradient-text">mind?</span></h2>
+        <p>Partner with <strong>CodeOrigin.Ai</strong> for enterprise software, AI integration and cloud transformation.
+        </p>
+
+        <ul class="contact-list">
+          <li><span class="ci">🏢</span>
+            <div><span class="ci-k">Company</span><span class="ci-v">CodeOrigin.Ai</span></div>
+          </li>
+          <li><span class="ci">✉️</span>
+            <div><span class="ci-k">Business Email</span><a class="ci-v"
+                href="mailto:hello@codeoriginai.com">hello@codeoriginai.com</a></div>
+          </li>
+          <li><span class="ci">📞</span>
+            <div><span class="ci-k">Phone</span><a class="ci-v" href="tel:+917892177297">078921 77297</a></div>
+          </li>
+          <li><span class="ci">📍</span>
+            <div><span class="ci-k">Location</span><span class="ci-v">Kotla Arcade, opposite Gurukula English Medium
+                School, CK Pura, Chitradurga, Karnataka 577501</span></div>
+          </li>
+          <li><span class="ci">🌐</span>
+            <div><span class="ci-k">Website</span><a class="ci-v" href="https://www.codeoriginai.com" target="_blank"
+                rel="noopener">www.codeoriginai.com</a></div>
+          </li>
+          <li><span class="ci">in</span>
+            <div><span class="ci-k">LinkedIn</span><a class="ci-v" href="#">linkedin.com/company/codeoriginai</a></div>
+          </li>
+          <li><span class="ci">🐙</span>
+            <div><span class="ci-k">GitHub</span><a class="ci-v" href="#">github.com/codeoriginai</a></div>
+          </li>
+        </ul>
+      </div>
+
+      <form class="contact-form glass reveal" id="contactForm" novalidate>
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" required />
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" placeholder="Tell us about your project..."
+            required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+        <p class="form-status" id="formStatus" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- back to top -->
+  <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#home" class="brand">
+          <span class="brand-mark">
+            <svg class="logo-mark" viewBox="0 0 140 80" width="44" height="25" role="img"
+              aria-label="CodeOrigin.ai logo">
+              <defs>
+                <linearGradient id="coGoldFoot" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f7e3a1" />
+                  <stop offset="45%" stop-color="#e6c25a" />
+                  <stop offset="100%" stop-color="#b8860b" />
+                </linearGradient>
+              </defs>
+              <path d="M54 9 L26 9 L4 40 L26 71 L54 71 L32 40 Z" fill="url(#coGoldFoot)" />
+              <path d="M118 23 A21 21 0 1 0 118 57" fill="none" stroke="url(#coGoldFoot)" stroke-width="9"
+                stroke-linecap="round" />
+              <g fill="url(#coGoldFoot)" stroke="url(#coGoldFoot)" stroke-width="3.5" stroke-linecap="round">
+                <line x1="104" y1="40" x2="124" y2="40" />
+                <circle cx="130" cy="40" r="4.5" stroke="none" />
+                <line x1="108" y1="30" x2="120" y2="24" />
+                <circle cx="125" cy="21" r="4.5" stroke="none" />
+                <line x1="108" y1="50" x2="120" y2="56" />
+                <circle cx="125" cy="59" r="4.5" stroke="none" />
+              </g>
+            </svg>
+          </span>
+          <span class="brand-text"><span class="brand-gold">Code</span>Origin<span class="brand-dot">.ai</span></span>
+        </a>
+        <p>Building Intelligent Software For The Future.</p>
+      </div>
+
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h5>Company</h5>
+          <a href="#about">Overview</a>
+          <a href="#team">Team</a>
+          <a href="#projects">Projects</a>
+        </div>
+        <div class="footer-col">
+          <h5>Expertise</h5>
+          <a href="#stack">Tech Stack</a>
+          <a href="#services">Services</a>
+          <a href="#process">Our Process</a>
+          <a href="#infra">Infrastructure</a>
+        </div>
+        <div class="footer-col">
+          <h5>Connect</h5>
+          <a href="#testimonials">Reviews</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Contact</a>
+          <a href="https://www.codeoriginai.com" target="_blank" rel="noopener">Website</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year"></span> CodeOrigin.Ai — All rights reserved.</p>
+      <p class="footer-tag gradient-text">Building Intelligent Software For The Future</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>
